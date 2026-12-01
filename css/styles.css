@@ -1038,3 +1038,70 @@ body {
     grid-template-columns: repeat(3, minmax(78px, 1fr));
   }
 }
+
+/* ==================== IN-APP FULL MANUAL MODAL ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-sheet {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  width: min(920px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+}
+
+.modal-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface-alt);
+}
+
+.modal-body {
+  padding: 20px 24px 32px;
+  overflow-y: auto;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.modal-body h1 { font-size: 21px; margin: 0 0 12px; color: var(--primary); }
+.modal-body h2 { font-size: 18px; margin: 22px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.modal-body h3 { font-size: 15.5px; margin: 16px 0 6px; color: #1e293b; }
+.modal-body h4 { font-size: 14.5px; margin: 14px 0 6px; color: var(--teal); }
+.modal-body blockquote {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  border-radius: 6px;
+  color: var(--text-secondary);
+}
+.modal-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 12px 0;
+  display: block;
+  overflow-x: auto;
+}
+.modal-body th, .modal-body td {
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  text-align: left;
+}
+.modal-body th { background: var(--surface-alt); }

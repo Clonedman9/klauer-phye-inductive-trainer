@@ -39,8 +39,8 @@
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" id="heroContinueBtn" type="button">进入第 1 课标准训练 →</button>
-            <button class="btn btn-outline" id="heroReadTutorialBtn" type="button">先读完整训练教程</button>
-            <a class="btn btn-outline" href="TUTORIAL.md" target="_blank" rel="noopener">查看 Markdown 原文教材 ↗</a>
+            <button class="btn btn-outline" id="heroReadTutorialBtn" type="button">先读交互式训练教程</button>
+            <button class="btn btn-outline" id="btnOpenFullManual1" type="button">📖 阅读完整教材手册全文</button>
           </div>
         </div>
 
@@ -135,7 +135,7 @@
           <h2>Klauer &amp; Phye 规范性归纳推理训练完整教程（交互式指导手册）</h2>
           <p>既可作为自学者的方法论教材，也可作为教师/家长实施「引导式发现」小组训练的标准教案手册。</p>
         </div>
-        <a class="btn btn-outline btn-sm" href="TUTORIAL.md" target="_blank" rel="noopener">下载/阅读完整 Markdown 版教程 ↗</a>
+        <button class="btn btn-outline btn-sm" id="btnOpenFullManual2" type="button">📖 阅读完整教材手册全文</button>
       </div>
 
       <div class="tutorial-nav" role="tablist">
@@ -348,6 +348,17 @@
       </div>
     </section>
   </main>
+
+  <!-- In-App Full Tutorial Manual Modal (100% Offline APK & Web Compatible) -->
+  <div id="manualModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong id="manualModalTitle">📖 Klauer &amp; Phye 规范性归纳推理训练完整教材手册</strong>
+        <button class="btn btn-outline btn-sm" id="btnCloseManualModal" type="button">关闭 ✕</button>
+      </div>
+      <div class="modal-body" id="manualModalContent">正在加载教材内容…</div>
+    </div>
+  </div>
 
   <script src="js/svg-renderer.js"></script>
   <script src="js/tutorial-data.js"></script>

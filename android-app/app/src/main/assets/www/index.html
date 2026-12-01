@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klauer &amp; Phye 归纳推理规范训练与交互教程平台 · Denktraining &amp; CTC</title>
+  <meta name="description" content="严格依据 Karl Josef Klauer 与 Gary D. Phye (1994, 2002, 2008) 规范性归纳推理理论构建的完整交互式训练教程、10课时×12题标准课程、回溯分拣、学科远迁移与前后测评估系统。" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="homeLogoBtn" type="button" aria-label="返回课程首页">
+        <span class="brand-badge">KP</span>
+        <span>
+          <span class="brand-title">Klauer &amp; Phye 归纳推理规范训练平台</span>
+          <span class="brand-sub">Prescriptive Theory · 完整交互式教程 · 10课120题 · 引导发现 · 学科远迁移</span>
+        </span>
+      </button>
+
+      <nav class="nav-links" aria-label="主导航">
+        <button class="nav-tab active" data-tab="curriculum" type="button">十课标准训练</button>
+        <button class="nav-tab" data-tab="tutorial" type="button">完整训练教程</button>
+        <button class="nav-tab" data-tab="lab" type="button">30变体与学科迁移</button>
+        <button class="nav-tab" data-tab="analytics" type="button">前后测与能力档案</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== TAB 1: 10-LESSON CURRICULUM HUB ==================== -->
+    <section id="tab-curriculum">
+      <div class="card hero-banner">
+        <div>
+          <span class="eyebrow">Karl J. Klauer &amp; Gary D. Phye (1994 · 2002 · 2008) 严格复刻架构</span>
+          <h1>从「逐项局部比较」到「跨学科远迁移」的规范性归纳推理教程</h1>
+          <p>
+            完整落地原著五大核心设计：<strong>① Guttman 3×2×5 三刻面映射句</strong>、<strong>② 官方 Table 2 十课时递进大纲（朴素探索 → 属性/关系分化与回溯分拣 → 求同/求异/双维算法与反向验算 → 全盲符号精熟）</strong>、<strong>③ 具象图画→日常数值→抽象符号三级跳</strong>、<strong>④ 答错三级苏格拉底引导自纠</strong>、<strong>⑤ 课堂新学科远迁移验证</strong>。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroContinueBtn" type="button">进入第 1 课标准训练 →</button>
+            <button class="btn btn-outline" id="heroReadTutorialBtn" type="button">先读交互式训练教程</button>
+            <button class="btn btn-outline" id="btnOpenFullManual1" type="button">📖 阅读完整教材手册全文</button>
+          </div>
+        </div>
+
+        <div class="hero-formula-box">
+          <h3>2 × 3 核心归纳范式谱系矩阵（6×20 = 120 题）</h3>
+          <table class="facet-mini-table">
+            <thead>
+              <tr>
+                <th>比较操作 \ 比较对象</th>
+                <th>b₁ 单物属性 P(x)</th>
+                <th>b₂ 多物关系 P′(x,y)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>a₁ 求同（相同点）</th>
+                <td><strong>GE 概括</strong> (20题)</td>
+                <td><strong>RR 关系识别</strong> (20题)</td>
+              </tr>
+              <tr>
+                <th>a₂ 求异（不同点）</th>
+                <td><strong>DI 辨别</strong> (20题)</td>
+                <td><strong>DR 关系辨别</strong> (20题)</td>
+              </tr>
+              <tr>
+                <th>a₃ 同异整合</th>
+                <td><strong>CC 交叉分类</strong> (20题)</td>
+                <td><strong>SC 系统建构</strong> (20题)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4-Stage Empirical Pipeline -->
+      <div class="phase-strip">
+        <div class="phase-box">
+          <div>
+            <span class="pill pill-blue">Stage 1 · 基线诊断</span>
+            <h3>无提示前测（Pre-Test）</h3>
+            <p>12 题全盲无提示（6 类范式各 2 题），锚定训练前的流体归纳基线。</p>
+          </div>
+          <div class="phase-status" id="statPretest">尚未施测</div>
+          <button class="btn btn-outline btn-sm" id="btnStartPretest" type="button">开始 12 题前测</button>
+        </div>
+
+        <div class="phase-box featured">
+          <div>
+            <span class="pill pill-emerald">Stage 2 · 核心干预</span>
+            <h3>标准 10 课时训练（120 题）</h3>
+            <p>严格遵循 Table 2 每课专属元认知目标，含第 2–4 课回溯卡片分拣。</p>
+          </div>
+          <div class="phase-status" id="statCurriculum">已完成 0 / 10 课（0 / 120 题）</div>
+          <button class="btn btn-primary btn-sm" id="btnStartNextLesson" type="button">开始当前课时</button>
+        </div>
+
+        <div class="phase-box">
+          <div>
+            <span class="pill pill-teal">Stage 3 · 迁移复测</span>
+            <h3>平行后测（Post-Test）</h3>
+            <p>12 题同构异材平行盲测，生成前后测双雷达叠加增益报告。</p>
+          </div>
+          <div class="phase-status" id="statPosttest">尚未施测</div>
+          <button class="btn btn-teal btn-sm" id="btnStartPosttest" type="button">开始 12 题后测</button>
+        </div>
+
+        <div class="phase-box">
+          <div>
+            <span class="pill pill-violet">Stage 4 · 课堂远迁移</span>
+            <h3>学科新知归纳实测（12 题）</h3>
+            <p>复现 Klauer &amp; Phye (2008) d+=0.69 学科迁移：生物/数学/语法/地理规则发现。</p>
+          </div>
+          <div class="phase-status" id="statTransfer">尚未实测</div>
+          <button class="btn btn-outline btn-sm" id="btnStartTransfer" type="button">进入学科迁移测验</button>
+        </div>
+      </div>
+
+      <!-- 10-Lesson Curriculum Grid -->
+      <div class="section-head">
+        <div>
+          <h2>官方 10 课时 × 12 题教学阶梯（Klauer &amp; Phye, 2008 Table 2）</h2>
+          <p>每课均配有专属元认知定类环节、苏格拉底错题引导与反向验算规程；第 2、3、4 课附带原版要求的「课末回溯分拣」。</p>
+        </div>
+      </div>
+      <div class="lessons-grid" id="lessonsGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 2: INTERACTIVE TUTORIAL TEXTBOOK ==================== -->
+    <section id="tab-tutorial" class="hidden">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>Klauer &amp; Phye 规范性归纳推理训练完整教程（交互式指导手册）</h2>
+          <p>既可作为自学者的方法论教材，也可作为教师/家长实施「引导式发现」小组训练的标准教案手册。</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnOpenFullManual2" type="button">📖 阅读完整教材手册全文</button>
+      </div>
+
+      <div class="tutorial-nav" role="tablist">
+        <button class="tut-subtab active" data-subtab="theory" type="button">第一章 · 规范理论与 3×2×5 推演器</button>
+        <button class="tut-subtab" data-subtab="paradigms" type="button">第二章 · 六大范式算法与验算规程</button>
+        <button class="tut-subtab" data-subtab="syllabus" type="button">第三章 · 十课教案与苏格拉底对话</button>
+        <button class="tut-subtab" data-subtab="transfer" type="button">第四章 · 课堂学科迁移与施测规范</button>
+      </div>
+
+      <!-- Subtab 1: Prescriptive Theory & Guttman 3x2x5 Live Explorer -->
+      <div id="tut-theory" class="tut-panel">
+        <div class="card" style="margin-bottom:18px;">
+          <span class="eyebrow">第一章 · 核心方法论</span>
+          <h3 style="margin:6px 0 10px;font-size:20px;">为什么 Klauer &amp; Phye 的训练能提升流体智力并迁移到课堂学习？</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
+            <div style="background:var(--surface-alt);padding:14px;border-radius:10px;">
+              <strong>1. 归纳推理 ≠ 归纳推论</strong>
+              <p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">训练聚焦于<strong>在给定集合内部确定性地提取规律或揪出违和项</strong>（归纳推理），而非盲目外推未知总体（归纳推论）。</p>
+            </div>
+            <div style="background:var(--surface-alt);padding:14px;border-radius:10px;">
+              <strong>2. 逐项局部比较（Partial Comparison）</strong>
+              <p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">克服低龄与初学者“凭整体模糊印象猜答案”的弱点，每次只锁定<strong>单一属性维度或单一对关系</strong>扫描，大幅降低工作记忆负荷（Case, 1980）。</p>
+            </div>
+            <div style="background:var(--surface-alt);padding:14px;border-radius:10px;">
+              <strong>3. 谓词逻辑完备性：P(x) vs P′(x,y)</strong>
+              <p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">逻辑学中一切关于对象的命题唯有<strong>一元属性谓词 P(x)</strong>与<strong>多元关系谓词 P′(x,y)</strong>两类，配合求同/求异/同异整合，严格穷尽 6 类归纳问题。</p>
+            </div>
+            <div style="background:var(--surface-alt);padding:14px;border-radius:10px;">
+              <strong>4. 元认知四步闭环 + 引导发现</strong>
+              <p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">遵循<strong>「识别 → 定类 → 求解 → 反向验算」</strong>，答错绝不直接给答案，通过苏格拉底三级追问让学习者把短期表现沉淀为长期能力（Phye, 1997）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Guttman 三刻面映射句（3 × 2 × 5 = 30 种任务空间）交互推演器</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">任意切换刻面 A（比较操作）、刻面 B（谓词对象）与刻面 C（表征媒介），实时查看映射句公式与对应真题样板：</p>
+
+          <div class="guttman-explorer">
+            <div class="facet-controls">
+              <div class="facet-group">
+                <label for="expFacetA">刻面 A · 比较操作（3 类）</label>
+                <select id="expFacetA">
+                  <option value="sim">a₁ 寻找相同点（Similarity）</option>
+                  <option value="diff">a₂ 寻找不同点（Difference）</option>
+                  <option value="both">a₃ 同时兼顾相同点与不同点（Both）</option>
+                </select>
+              </div>
+              <div class="facet-group">
+                <label for="expFacetB">刻面 B · 比较对象谓词（2 类）</label>
+                <select id="expFacetB">
+                  <option value="attr">b₁ 单物属性 Attributes · P(x)</option>
+                  <option value="rel">b₂ 多物关系 Relationships · P′(x,y)</option>
+                </select>
+              </div>
+              <div class="facet-group">
+                <label for="expFacetC">刻面 C · 表征材料媒介（5 类）</label>
+                <select id="expFacetC">
+                  <option value="pictorial">c₂ 具象实物图画（Pictorial）</option>
+                  <option value="everyday">c₁ 日常生活与言语概念（Verbal/Everyday）</option>
+                  <option value="figural">c₃ 抽象几何图形符号（Geometrical）</option>
+                  <option value="numeric">c₄ 数值与代数结构（Numerical）</option>
+                  <option value="academic">c₅ 跨学科课堂概念（Academic）</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnRefreshExplorer" type="button">换一道同刻面示例题 ↻</button>
+            </div>
+
+            <div id="explorerPreviewBox" class="card" style="background:var(--bg);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab 2: 6 Core Paradigms Deep-Dive -->
+      <div id="tut-paradigms" class="tut-panel hidden">
+        <div class="paradigm-cards-grid" id="paradigmCardsGrid"></div>
+      </div>
+
+      <!-- Subtab 3: 10-Lesson Teacher's Guide & Socratic Scripts -->
+      <div id="tut-syllabus" class="tut-panel hidden">
+        <div id="syllabusDetailList" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+
+      <!-- Subtab 4: Classroom Far-Transfer & Assessment Protocol -->
+      <div id="tut-transfer" class="tut-panel hidden">
+        <div class="card" style="margin-bottom:18px;">
+          <span class="eyebrow">第四章 · 跨学科远迁移（Far Transfer, d+ = 0.69）</span>
+          <h3 style="margin:6px 0 10px;">如何把六大归纳范式迁移到日常学校科目学习中？</h3>
+          <p style="margin:0 0 16px;font-size:14px;color:var(--text-secondary);">
+            Klauer &amp; Phye (2008) 汇总 38 项课堂学习实验证明：经过归纳比较训练的学生，在学习常规学科新概念时的迁移效应（d+ = 0.69）甚至超过标准智力测验增益（d+ = 0.52）。以下是四大核心学科群的标准迁移路径：
+          </p>
+          <div class="paradigm-cards-grid" id="transferDomainsGrid"></div>
+          <div style="margin-top:16px;">
+            <button class="btn btn-primary" id="btnTransferFromTut" type="button">立即体验 12 题课堂学科远迁移实测 →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">标准施测频次与组织规范（源自 74 项实验与 2014 年 109 项追踪元分析）</h3>
+          <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--text-secondary);display:flex;flex-direction:column;gap:8px;">
+            <li><strong>最佳社会互动形式</strong>：2 人结对（d+ = 0.59）与 3–5 人小组协作（d+ = 0.57）显著优于沉默单练（d+ = 0.34）。自学者请务必认真完成本平台的<strong>「元认知先定类 + 反向验算问答」</strong>以实现外显言语化。</li>
+            <li><strong>间隔训练节律</strong>：推荐每周进行 2–3 课（每课 30–45 分钟），分 4–5 周学完 10 课（120 题），充分利用间隔效应促成长期能力保留（Phye 延迟保持原理）。</li>
+            <li><strong>低起点补偿效应突出</strong>：基线偏弱或存在注意/学习困难的学习者获益幅度最大；高基线学习者建议直接挑战第 7–10 课高阶符号矩阵与学科迁移模块。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 30-VARIANT FACET LAB & CLASSROOM TRANSFER ==================== -->
+    <section id="tab-lab" class="hidden">
+      <div class="card" style="margin-bottom:22px;">
+        <div class="section-head" style="margin-top:0;">
+          <div>
+            <span class="eyebrow">自由定制训练场</span>
+            <h2>30 变体（3×2×5）刻面专项实验室</h2>
+            <p>自由指定任一归纳范式、材料表征媒介与难度层级，开启靶向强化训练（每组 6 题，支持完整三级苏格拉底提示与反向验算）。</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px;">
+          <div class="facet-group" style="min-width:200px;">
+            <label for="labParadigmSel">目标归纳范式（6 类或随机）</label>
+            <select id="labParadigmSel">
+              <option value="ALL">🎲 六大范式混合交错</option>
+              <option value="GE">GE · 概括 / 泛化 (a₁b₁)</option>
+              <option value="DI">DI · 辨别 / 区分 (a₂b₁)</option>
+              <option value="CC">CC · 交叉分类 (a₃b₁)</option>
+              <option value="RR">RR · 关系识别 (a₁b₂)</option>
+              <option value="DR">DR · 关系辨别 (a₂b₂)</option>
+              <option value="SC">SC · 系统建构 (a₃b₂)</option>
+            </select>
+          </div>
+          <div class="facet-group" style="min-width:190px;">
+            <label for="labModalitySel">表征媒介刻面 C（5 类）</label>
+            <select id="labModalitySel">
+              <option value="mixed">🌈 全媒介混合</option>
+              <option value="pictorial">🐞 具象图画 (Pictorial)</option>
+              <option value="everyday">🧰 日常生活概念 (Everyday)</option>
+              <option value="numeric">🔢 数值与数列 (Numeric)</option>
+              <option value="figural">🔷 抽象几何符号 (Figural)</option>
+            </select>
+          </div>
+          <div class="facet-group" style="min-width:150px;">
+            <label for="labDiffSel">认知复杂度</label>
+            <select id="labDiffSel">
+              <option value="1">Level 1 · 基础直观</option>
+              <option value="2" selected>Level 2 · 标准进阶</option>
+              <option value="3">Level 3 · 高阶抽象</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btnLaunchLab" type="button">启动 6 题靶向专项训练 →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">Klauer &amp; Phye (2008) Hypothesis 4 实证复现</span>
+        <h2 style="margin:6px 0 8px;">课堂学科新知远迁移实验室（Academic Subject Transfer）</h2>
+        <p style="margin:0 0 16px;font-size:14px;color:var(--text-secondary);">
+          涵盖<strong>生物昆虫纲/节肢动物鉴定、化学二元氧化物与烷烃同系物、英语前缀与罗曼语屈折形态学、物理矢量/匀加速实验检错、代数非线性映射与元素周期律</strong>共 12 道跨学科归纳任务（6 大范式各 2 题），检验你能否将比较策略自发迁移到真实课堂学习。
+        </p>
+        <button class="btn btn-teal" id="btnLaunchTransferLab" type="button">开始 12 题课堂学科远迁移实测 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EMPIRICAL ANALYTICS & DUAL RADAR ==================== -->
+    <section id="tab-analytics" class="hidden">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>实证训练档案与前后测双雷达评估报告</h2>
+          <p>自动记录你的前测基线、10 课时（120 题）完成进度、元认知定类准确率、反向验算通过率、后测增益与学科迁移表现。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnExportData" type="button">导出 JSON 档案</button>
+          <button class="btn btn-outline btn-sm" id="btnResetData" type="button">重置本地记录</button>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="analyticsKpiRow"></div>
+
+      <div class="analytics-grid">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">六维归纳范式双雷达对照图（前测 vs 后测 / 课程精熟度）</h3>
+          <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-muted);">蓝色虚线：前测基线 | 翠绿实线：后测成绩（若未后测则显示课程首次命中率）</p>
+          <div id="radarChartBox" style="display:flex;justify-content:center;align-items:center;min-height:300px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">2 × 3 范式掌握明细与自适应渐隐（Fading）状态</h3>
+          <div id="paradigmBreakdownBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE WORKBENCH (SESSION RUNNER & SORTING) ==================== -->
+    <section id="tab-workbench" class="hidden">
+      <div class="card">
+        <div class="workbench-header">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" id="wbBadges"></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-amber btn-sm" id="wbHintBtn" type="button">💡 请求苏格拉底引导提示</button>
+            <button class="btn btn-outline btn-sm" id="wbExitBtn" type="button">返回目录</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="wbProgressFill" style="width:0%"></div>
+        </div>
+
+        <div id="wbBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-App Full Tutorial Manual Modal (100% Offline APK & Web Compatible) -->
+  <div id="manualModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong id="manualModalTitle">📖 Klauer &amp; Phye 规范性归纳推理训练完整教材手册</strong>
+        <button class="btn btn-outline btn-sm" id="btnCloseManualModal" type="button">关闭 ✕</button>
+      </div>
+      <div class="modal-body" id="manualModalContent">正在加载教材内容…</div>
+    </div>
+  </div>
+
+  <script src="js/svg-renderer.js"></script>
+  <script src="js/tutorial-data.js"></script>
+  <script src="js/curriculum-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

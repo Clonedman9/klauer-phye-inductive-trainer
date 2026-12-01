@@ -1162,7 +1162,12 @@
 
     // Analytics Export & Reset
     document.getElementById('btnExportData').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const jsonStr = JSON.stringify(appState, null, 2);
+      if (window.AndroidBridge && typeof window.AndroidBridge.shareJson === 'function') {
+        window.AndroidBridge.shareJson('klauer-phye-training-record.json', jsonStr);
+        return;
+      }
+      const blob = new Blob([jsonStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1177,6 +1182,99 @@
         renderAnalyticsView();
       }
     });
+
+    // Full Manual Modal (Offline APK + Web compatible)
+    const modal = document.getElementById('manualModal');
+    const modalContent = document.getElementById('manualModalContent');
+    let manualLoaded = false;
+
+    function renderSimpleMarkdown(md) {
+      const lines = md.split('\n');
+      let html = '';
+      let inList = false;
+      let inTable = false;
+      const fmtInline = s => KPRenderer.escapeHtml(s)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const t = raw.trim();
+        if (!t) {
+          if (inList) { html += '</ul>'; inList = false; }
+          if (inTable) { html += '</tbody></table>'; inTable = false; }
+          continue;
+        }
+        if (t.startsWith('|') && t.endsWith('|')) {
+          if (/^\|[\s\-:|]+\|$/.test(t)) continue;
+          const cells = t.slice(1, -1).split('|').map(c => fmtInline(c.trim()));
+          if (!inTable) {
+            html += '<table><thead><tr>' + cells.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+            inTable = true;
+          } else {
+            html += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
+          }
+          continue;
+        }
+        if (inTable) { html += '</tbody></table>'; inTable = false; }
+
+        if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${fmtInline(t.replace(/^([-*]|\d+\.)\s+/, ''))}</li>`;
+          continue;
+        }
+        if (inList) { html += '</ul>'; inList = false; }
+
+        if (t === '---') { html += '<hr style="border:none;border-top:1px solid var(--border);margin:18px 0;"/>'; continue; }
+        if (t.startsWith('#### ')) { html += `<h4>${fmtInline(t.slice(5))}</h4>`; continue; }
+        if (t.startsWith('### ')) { html += `<h3>${fmtInline(t.slice(4))}</h3>`; continue; }
+        if (t.startsWith('## ')) { html += `<h2>${fmtInline(t.slice(3))}</h2>`; continue; }
+        if (t.startsWith('# ')) { html += `<h1>${fmtInline(t.slice(2))}</h1>`; continue; }
+        if (t.startsWith('> ')) { html += `<blockquote>${fmtInline(t.slice(2))}</blockquote>`; continue; }
+        html += `<p>${fmtInline(t)}</p>`;
+      }
+      if (inList) html += '</ul>';
+      if (inTable) html += '</tbody></table>';
+      return html;
+    }
+
+    function openManualModal() {
+      modal.classList.remove('hidden');
+      if (!manualLoaded) {
+        fetch('TUTORIAL.md')
+          .then(r => r.text())
+          .then(txt => {
+            modalContent.innerHTML = renderSimpleMarkdown(txt);
+            manualLoaded = true;
+          })
+          .catch(() => {
+            modalContent.innerHTML = '<p>教材已在「完整训练教程」分栏中完整呈现，请切换顶部标签阅读。</p>';
+          });
+      }
+    }
+
+    ['btnOpenFullManual1', 'btnOpenFullManual2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', openManualModal);
+    });
+    document.getElementById('btnCloseManualModal').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    // Native Android Back Button Hook: returns true if handled inside web app, false to exit Activity
+    window.__handleAndroidBack = function () {
+      if (!modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+        return true;
+      }
+      if (activeTab !== 'curriculum') {
+        switchTab('curriculum');
+        return true;
+      }
+      return false;
+    };
 
     renderCurriculumHub();
   }
