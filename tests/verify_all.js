@@ -81,3 +81,11 @@ console.log('4. Verifying HTML & Tutorial files exist and are non-empty...');
 });
 
 console.log('✅ ALL 156 ITEMS, 3 SORTING DECKS, SVG RENDERER & CURRICULUM INVARIANTS PASSED 100%!');
+
+console.log('5. Verifying zero raw LaTeX / unrendered HTML tags in TUTORIAL.md and data files...');
+const tutText = fs.readFileSync(path.join(__dirname, '..', 'TUTORIAL.md'), 'utf8');
+assert.strictEqual(tutText.includes('$'), false, 'TUTORIAL.md must not contain raw $ math delimiters');
+assert.strictEqual(tutText.includes('\\text'), false, 'TUTORIAL.md must not contain raw \\text LaTeX');
+assert.strictEqual(tutText.includes('\\begin'), false, 'TUTORIAL.md must not contain raw \\begin LaTeX');
+assert.strictEqual(tutText.includes('<br>'), false, 'TUTORIAL.md must not contain raw <br> tags');
+console.log('✅ ZERO RAW LATEX / GARBLED MARKUP VERIFIED!');

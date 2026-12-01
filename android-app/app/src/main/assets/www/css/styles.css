@@ -1037,6 +1037,16 @@ body {
   .matrix-3x3 {
     grid-template-columns: repeat(3, minmax(78px, 1fr));
   }
+  .brand-title {
+    font-size: 14.5px;
+  }
+  .facet-mini-table {
+    font-size: 11.5px;
+  }
+  .facet-mini-table th,
+  .facet-mini-table td {
+    padding: 5px 4px;
+  }
 }
 
 /* ==================== IN-APP FULL MANUAL MODAL ==================== */
@@ -1048,14 +1058,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 12px;
 }
 
 .modal-sheet {
   background: var(--surface);
   border-radius: var(--radius-lg);
   width: min(920px, 100%);
-  max-height: 88vh;
+  max-height: 90vh;
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
@@ -1063,7 +1073,7 @@ body {
 }
 
 .modal-head {
-  padding: 14px 20px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -1072,11 +1082,46 @@ body {
   background: var(--surface-alt);
 }
 
+.modal-head strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.modal-head .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .modal-body {
-  padding: 20px 24px 32px;
+  padding: 18px 20px 32px;
   overflow-y: auto;
   font-size: 14.5px;
   line-height: 1.75;
+}
+
+.guttman-formula-card {
+  margin: 14px 0;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+  border: 1.5px solid #93c5fd;
+  border-radius: var(--radius-md);
+}
+
+.guttman-formula-lead {
+  font-weight: 700;
+  color: #1e3a8a;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.guttman-facet-pill-row {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--text);
 }
 
 .modal-body h1 { font-size: 21px; margin: 0 0 12px; color: var(--primary); }

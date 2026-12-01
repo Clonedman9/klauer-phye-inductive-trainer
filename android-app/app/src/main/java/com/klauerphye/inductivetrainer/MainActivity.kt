@@ -154,6 +154,20 @@ class MainActivity : AppCompatActivity() {
     }
 
     class AndroidBridge(private val activity: AppCompatActivity) {
+        private val prefs by lazy {
+            activity.getSharedPreferences("kp_trainer_native_backup", MODE_PRIVATE)
+        }
+
+        @JavascriptInterface
+        fun saveBackup(json: String) {
+            prefs.edit().putString("state_v1", json).apply()
+        }
+
+        @JavascriptInterface
+        fun loadBackup(): String {
+            return prefs.getString("state_v1", "") ?: ""
+        }
+
         @JavascriptInterface
         fun shareJson(filename: String, content: String) {
             activity.runOnUiThread {

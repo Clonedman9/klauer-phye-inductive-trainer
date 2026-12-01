@@ -36,21 +36,62 @@
   let explorerSeed = 3001;
   let session = null; // Active training/assessment/sorting session
 
+  function mergeSavedState(parsed) {
+    const base = defaultState();
+    if (!parsed || typeof parsed !== 'object') return base;
+    if (parsed.completedItems && typeof parsed.completedItems === 'object') {
+      base.completedItems = Object.assign({}, parsed.completedItems);
+    }
+    if (parsed.completedLessons && typeof parsed.completedLessons === 'object') {
+      base.completedLessons = Object.assign({}, parsed.completedLessons);
+    }
+    if (parsed.completedSorting && typeof parsed.completedSorting === 'object') {
+      base.completedSorting = Object.assign({}, parsed.completedSorting);
+    }
+    if (parsed.pretest && typeof parsed.pretest === 'object') base.pretest = parsed.pretest;
+    if (parsed.posttest && typeof parsed.posttest === 'object') base.posttest = parsed.posttest;
+    if (parsed.transferTest && typeof parsed.transferTest === 'object') base.transferTest = parsed.transferTest;
+    if (parsed.paradigmStats && typeof parsed.paradigmStats === 'object') {
+      PARADIGM_ORDER.forEach(code => {
+        if (parsed.paradigmStats[code]) {
+          base.paradigmStats[code] = Object.assign({}, base.paradigmStats[code], parsed.paradigmStats[code]);
+          if (!Array.isArray(base.paradigmStats[code].recent)) base.paradigmStats[code].recent = [];
+        }
+      });
+    }
+    return base;
+  }
+
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      let raw = localStorage.getItem(STORAGE_KEY);
+      // Fallback to native Android SharedPreferences backup if WebView cache was ever cleared
+      if (!raw && window.AndroidBridge && typeof window.AndroidBridge.loadBackup === 'function') {
+        raw = window.AndroidBridge.loadBackup() || null;
+        if (raw) {
+          try { localStorage.setItem(STORAGE_KEY, raw); } catch (_) {}
+        }
+      }
       if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return Object.assign(defaultState(), parsed);
+      const merged = mergeSavedState(JSON.parse(raw));
+      // Immediately sync existing v1.0.0 localStorage data into native backup on upgrade
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveBackup === 'function') {
+        try { window.AndroidBridge.saveBackup(JSON.stringify(merged)); } catch (_) {}
+      }
+      return merged;
     } catch (_) {
       return defaultState();
     }
   }
 
   function saveState() {
+    const serialized = JSON.stringify(appState);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      localStorage.setItem(STORAGE_KEY, serialized);
     } catch (_) {}
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveBackup === 'function') {
+      try { window.AndroidBridge.saveBackup(serialized); } catch (_) {}
+    }
   }
 
   function getFadingStage(pCode) {
@@ -1160,7 +1201,7 @@
       }
     });
 
-    // Analytics Export & Reset
+    // Analytics Export, Import & Reset
     document.getElementById('btnExportData').addEventListener('click', () => {
       const jsonStr = JSON.stringify(appState, null, 2);
       if (window.AndroidBridge && typeof window.AndroidBridge.shareJson === 'function') {
@@ -1175,6 +1216,31 @@
       a.click();
       URL.revokeObjectURL(url);
     });
+
+    const importBtn = document.getElementById('btnImportData');
+    const fileInput = document.getElementById('fileImportInput');
+    if (importBtn && fileInput) {
+      importBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(String(ev.target.result || ''));
+            appState = mergeSavedState(imported);
+            saveState();
+            renderAnalyticsView();
+            window.alert('训练档案导入成功！旧记录已完整恢复。');
+          } catch (_) {
+            window.alert('导入失败：请选择有效的 JSON 训练档案文件。');
+          }
+          fileInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+
     document.getElementById('btnResetData').addEventListener('click', () => {
       if (window.confirm('确认清空本地保存的前后测与课时训练记录吗？')) {
         appState = defaultState();
@@ -1183,17 +1249,38 @@
       }
     });
 
-    // Full Manual Modal (Offline APK + Web compatible)
+    // Full Manual Modal (Offline APK + Web compatible, zero raw LaTeX)
     const modal = document.getElementById('manualModal');
     const modalContent = document.getElementById('manualModalContent');
     let manualLoaded = false;
+
+    function sanitizeMathText(str) {
+      return String(str || '')
+        .replace(/\$\$([\s\S]*?)\$\$/g, '$1')
+        .replace(/\$([^$\n]+)\$/g, '$1')
+        .replace(/\\rightarrow|\\to/g, '→')
+        .replace(/\\times/g, '×')
+        .replace(/\\forall/g, '∀')
+        .replace(/\\exists/g, '∃')
+        .replace(/\\notin/g, '∉')
+        .replace(/\\in/g, '∈')
+        .replace(/\\wedge/g, '∧')
+        .replace(/\\cap/g, '∩')
+        .replace(/\\otimes/g, '⊗')
+        .replace(/\\neq/g, '≠')
+        .replace(/\\dots/g, '…')
+        .replace(/\^\\circ/g, '°');
+    }
 
     function renderSimpleMarkdown(md) {
       const lines = md.split('\n');
       let html = '';
       let inList = false;
       let inTable = false;
-      const fmtInline = s => KPRenderer.escapeHtml(s)
+      let inFormulaCard = false;
+      let formulaLines = [];
+
+      const fmtInline = s => KPRenderer.escapeHtml(sanitizeMathText(s))
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.+?)\*/g, '<em>$1</em>')
         .replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -1201,6 +1288,28 @@
       for (let i = 0; i < lines.length; i++) {
         const raw = lines[i];
         const t = raw.trim();
+
+        if (t === ':::guttman-formula') {
+          if (inList) { html += '</ul>'; inList = false; }
+          if (inTable) { html += '</tbody></table>'; inTable = false; }
+          inFormulaCard = true;
+          formulaLines = [];
+          continue;
+        }
+        if (inFormulaCard) {
+          if (t === ':::') {
+            const lead = formulaLines[0] ? `<div class="guttman-formula-lead">${fmtInline(formulaLines[0])}</div>` : '';
+            const rows = formulaLines.slice(1).map(fl =>
+              `<div class="guttman-facet-pill-row">${fmtInline(fl.replace(/^•\s*/, ''))}</div>`
+            ).join('');
+            html += `<div class="guttman-formula-card">${lead}${rows}</div>`;
+            inFormulaCard = false;
+          } else if (t) {
+            formulaLines.push(t);
+          }
+          continue;
+        }
+
         if (!t) {
           if (inList) { html += '</ul>'; inList = false; }
           if (inTable) { html += '</tbody></table>'; inTable = false; }
